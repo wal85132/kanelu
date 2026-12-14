@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KANELU — Streetwear Oversize</title>
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F4F3F0',
+            charcoal: '#161616',
+            stone: '#C8C6C2',
+            sand: '#E8E6E1',
+            sandDark: '#DCD9D2',
+            muted: '#5E5C58'
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          letterSpacing: {
+            brand: '0.22em',
+            wideLabel: '0.14em'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #F4F3F0;
+      color: #161616;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      background-color: #F4F3F0;
+      color: #161616;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Acelera el renderizado de tarjetas en móviles con muchas fotos */
+    #productsGrid > article {
+      content-visibility: auto;
+      contain-intrinsic-size: 380px;
+    }
+
+    /* Ocultar barra de scroll horizontal en pestañas de móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Transiciones suaves para la bolsa lateral */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Espacio seguro para barra inferior en iPhone/Android */
+    .pb-safe {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-bone text-charcoal min-h-screen flex flex-col selection:bg-charcoal selection:text-bone pb-20 md:pb-0">
+
+  <!-- Top Promo Banner -->
+  <div class="w-full bg-charcoal text-bone text-center py-2 px-3 border-b border-charcoal">
+    <p class="text-[10px] sm:text-xs font-medium tracking-wideLabel uppercase leading-tight">
+      Regalo por compras mayores a <span class="font-semibold underline underline-offset-4">S/ 100</span>
+      <span class="mx-1.5 text-stone/60">•</span>
+      <span class="text-bone/90">Hasta agotar stock</span>
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 bg-bone/95 backdrop-blur-md border-b border-stone">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-14 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Left Navigation Links (Desktop) -->
+      <nav aria-label="Principal" class="hidden md:flex items-center gap-7 text-xs font-medium uppercase tracking-wideLabel text-muted">
+        <a href="#coleccion" class="hover:text-charcoal transition-colors">Colección</a>
+        <a href="#promo-regalo" class="hover:text-charcoal transition-colors">Regalo S/ 100+</a>
+        <a href="#tienda" class="hover:text-charcoal transition-colors">Tienda Física</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Abrir menú"
+        class="md:hidden p-2 -ml-1.5 rounded-lg text-charcoal active:bg-sand transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <!-- Center Official KANELU Logo Mark + Wordmark -->
+      <a href="#" class="flex items-center gap-2 sm:gap-3 group focus:outline-none">
+        <svg
+          class="w-6 h-6 sm:w-8 sm:h-8 text-charcoal transition-transform duration-300 group-hover:scale-105"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M27 33C22 25 13 17 17 12C21 7 27 18 30 31" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M31 31C32 18 36 6 42 8C48 10 42 23 34 33" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M44 37C45.8 40.5 44.5 46.5 39.5 49.5C34 52.8 25.5 52 21.5 47.2C17.5 42.4 19.2 35.2 25.5 32.8C30.5 30.9 36.5 31.8 40.5 34.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="27.5" cy="41.5" rx="1.8" ry="3.4" fill="currentColor" />
+          <ellipse cx="35.5" cy="41.5" rx="1.8" ry="3.4" fill="currentColor" />
+        </svg>
+        <span class="font-display font-bold text-base sm:text-xl tracking-brand uppercase text-charcoal">
+          KANELU
+        </span>
+      </a>
+
+      <!-- Right Action: Shopping Bag Button -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.instagram.com/kanelu_store?dmpr=MW1ieDV3YzJvcmg1bA%3D%3D&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center text-xs font-medium tracking-wideLabel uppercase text-muted hover:text-charcoal transition-colors"
+        >
+          @kanelu_store
+        </a>
+
+        <button
+          id="openBagBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-charcoal text-bone px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium tracking-wideLabel uppercase active:scale-95 transition-all"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Bolsa</span>
+          <span
+            id="bagCountBadge"
+            class="inline-flex items-center justify-center min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-5 px-1 rounded-full bg-bone text-charcoal text-[10px] sm:text-[11px] font-semibold"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone bg-bone px-4 py-3 space-y-1 shadow-lg">
+      <a href="#coleccion" class="mobile-nav-link block py-2.5 text-xs font-medium uppercase tracking-wideLabel text-charcoal border-b border-stone/40">
+        Colección Oversize
+      </a>
+      <a href="#promo-regalo" class="mobile-nav-link block py-2.5 text-xs font-medium uppercase tracking-wideLabel text-charcoal border-b border-stone/40">
+        Regalo por compras + S/ 100
+      </a>
+      <a href="#tienda" class="mobile-nav-link block py-2.5 text-xs font-medium uppercase tracking-wideLabel text-charcoal border-b border-stone/40">
+        Tienda Física — Jr. Pizarro 818
+      </a>
+      <a
+        href="https://www.instagram.com/kanelu_store?dmpr=MW1ieDV3YzJvcmg1bA%3D%3D&utm_source=qr"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-nav-link block py-2.5 text-xs font-medium uppercase tracking-wideLabel text-muted"
+      >
+        Instagram @kanelu_store ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Hero Editorial Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-10 sm:pt-16 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-4 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand border border-stone">
+            <span class="w-1.5 h-1.5 rounded-full bg-charcoal"></span>
+            <span class="text-[10px] sm:text-[11px] font-medium uppercase tracking-wideLabel text-charcoal">
+              Drop Streetwear Oversize
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-2xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-charcoal uppercase">
+            Siluetas amplias. Esencia limpia.
+          </h1>
+
+          <p class="text-xs sm:text-base text-muted leading-relaxed max-w-xl">
+            Prendas urbanas con caídas estructuradas y algodón de tacto suave. Por compras mayores a <strong class="font-semibold text-charcoal">S/ 100</strong> llévate un regalo especial hasta agotar stock.
+          </p>
+
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1">
+            <a
+              href="#coleccion"
+              class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-charcoal text-bone px-6 py-3.5 text-xs font-semibold uppercase tracking-wideLabel active:scale-[0.98] transition-all"
+            >
+              Explorar colección
+            </a>
+            <a
+              href="#promo-regalo"
+              class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-sand text-charcoal border border-stone px-6 py-3 text-xs font-semibold uppercase tracking-wideLabel active:bg-sandDark transition-colors"
+            >
+              Ver promo regalo S/ 100+
+            </a>
+          </div>
+
+          <!-- Metadata Strip -->
+          <div class="pt-4 sm:pt-6 border-t border-stone grid grid-cols-3 gap-2 sm:gap-4 max-w-lg">
+            <div>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-wideLabel text-muted">Promo</p>
+              <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5">+ S/ 100 Regalo</p>
+            </div>
+            <div>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-wideLabel text-muted">Tallas</p>
+              <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5">S · M · L · XL</p>
+            </div>
+            <div>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-wideLabel text-muted">Pedidos</p>
+              <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5">935 387 927</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl bg-sand border border-stone p-3 sm:p-6">
+            <div class="aspect-[4/4] sm:aspect-[4/4.3] rounded-xl bg-bone border border-stone/80 overflow-hidden relative flex flex-col justify-between p-4 sm:p-8">
+              <div class="flex items-center justify-between border-b border-stone pb-3 sm:pb-4">
+                <span class="text-[10px] sm:text-[11px] font-medium uppercase tracking-wideLabel text-muted">Edición 01 — Kanelu</span>
+                <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-charcoal">Hasta agotar stock</span>
+              </div>
+
+              <div class="my-auto py-3 flex flex-col items-center justify-center text-center">
+                <!-- REEMPLAZA "img/flyer-regalo.jpg" CON LA RUTA DE TU FLYER PROMOCIONAL -->
+                <img
+                  src="img/flyer-regalo.jpg"
+                  alt="Llévate un regalo por compras mayores a S/ 100 en Kanelu"
+                  class="w-auto max-w-full h-auto max-h-[220px] sm:max-h-[320px] object-contain rounded-lg border border-stone/80"
+                />
+                <p class="text-[11px] sm:text-xs text-muted mt-2">
+                  Válido en tienda física y pedidos por WhatsApp
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-stone text-[10px] sm:text-[11px] text-muted">
+                <span>Jr. Pizarro 818 - Stand 123</span>
+                <span class="font-medium text-charcoal">@kanelu_store</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Progress / Promotional Callout Section -->
+    <section id="promo-regalo" class="border-y border-stone bg-sand py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="rounded-2xl bg-bone border border-stone p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-charcoal text-bone text-[10px] font-semibold uppercase tracking-wideLabel">
+                Promoción Activa
+              </span>
+              <span class="text-[11px] font-medium text-muted uppercase tracking-wideLabel">
+                Hasta agotar stock
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-lg sm:text-2xl uppercase tracking-tight text-charcoal">
+              Por compras mayores a S/ 100 llévate un regalo
+            </h2>
+            <p class="text-xs sm:text-sm text-muted">
+              Selecciona tus prendas oversize, elige tu talla y revisa en tiempo real cuánto te falta para desbloquear tu regalo.
+            </p>
+          </div>
+
+          <!-- Live Gift Tracker Box -->
+          <div class="w-full lg:w-[390px] rounded-xl bg-sand border border-stone p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span id="bannerGiftStatus" class="font-semibold text-charcoal">
+                Agrega prendas para sumar S/ 100+
+              </span>
+              <span id="bannerSubtotalText" class="font-medium text-muted shrink-0">
+                Bolsa: S/ 0.00
+              </span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-bone border border-stone overflow-hidden">
+              <div
+                id="bannerProgressBar"
+                class="h-full bg-charcoal transition-all duration-300 rounded-full"
+                style="width: 0%"
+              ></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-muted">
+              <span>S/ 0</span>
+              <span class="font-medium text-charcoal">Meta: mayor a S/ 100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storefront / Collection Section -->
+    <section id="coleccion" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 py-10 sm:py-20">
+      <!-- Section Header + Scrollable Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-8 border-b border-stone">
+        <div>
+          <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-muted">Catálogo Kanelu</p>
+          <h2 class="font-display font-bold text-xl sm:text-4xl uppercase tracking-tight text-charcoal mt-0.5">
+            Prendas Streetwear Oversize
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div
+          id="categoryTabs"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-1"
+          role="tablist"
+          aria-label="Filtrar prendas"
+        >
+          <button
+            type="button"
+            data-category="all"
+            class="filter-tab active shrink-0 rounded-full px-4 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-wideLabel bg-charcoal text-bone border border-charcoal transition-colors"
+          >
+            Todo
+          </button>
+          <button
+            type="button"
+            data-category="hoodies-polos"
+            class="filter-tab shrink-0 rounded-full px-4 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-wideLabel bg-sand text-charcoal border border-stone active:bg-sandDark transition-colors"
+          >
+            Hoodies & Polos
+          </button>
+          <button
+            type="button"
+            data-category="buzos"
+            class="filter-tab shrink-0 rounded-full px-4 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-wideLabel bg-sand text-charcoal border border-stone active:bg-sandDark transition-colors"
+          >
+            Buzos Wide-Leg
+          </button>
+          <button
+            type="button"
+            data-category="conjuntos"
+            class="filter-tab shrink-0 rounded-full px-4 py-2 text-[11px] sm:text-xs font-medium uppercase tracking-wideLabel bg-sand text-charcoal border border-stone active:bg-sandDark transition-colors"
+          >
+            Conjuntos
+          </button>
+        </div>
+      </div>
+
+      <!-- Garments Grid: 2 columnas compactas en móvil, 3 en escritorio -->
+      <div id="productsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-8 mt-6 sm:mt-10">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Physical Store & Contact Section -->
+     <section id="lookbook" class="border-t border-stone bg-bone py-10 sm:py-20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
+        <!-- Encabezado de la sección -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 sm:pb-10 border-b border-stone">
+          <div>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-muted">
+              Lookbook · @kanelu_store
+            </p>
+            <h2 class="font-display font-bold text-xl sm:text-4xl uppercase tracking-tight text-charcoal mt-0.5">
+              Outfits en Modelo
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-muted max-w-md">
+            Mira cómo caen nuestras siluetas oversize en movimiento y arma tu conjunto completo.
+          </p>
+        </div>
+
+        <!-- Cuadrícula de modelos (2 columnas en celular, 3 o 4 en PC) -->
+        <div id="lookbookGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 mt-6 sm:mt-10">
+          <!-- Se llena automáticamente desde el script -->
+        </div>
+      </div>
+    </section>
+    <section id="tienda" class="border-t border-stone bg-sand py-10 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-3 sm:space-y-4">
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-muted">Visita & Pedidos</p>
+            <h2 class="font-display font-bold text-xl sm:text-3xl uppercase tracking-tight text-charcoal">
+              Encuéntranos en tienda o pide por WhatsApp
+            </h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Pruébate nuestras prendas oversize en tienda o arma tu pedido en línea y envíalo listo a nuestro WhatsApp. Recuerda que por compras mayores a S/ 100 te llevas un regalo hasta agotar stock.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+            <!-- Physical Store Card -->
+            <div class="rounded-2xl bg-bone border border-stone p-4 sm:p-5 flex flex-col justify-between space-y-3 sm:space-y-4">
+              <div>
+                <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-muted">Tienda Física</p>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal mt-1.5">Jr. Pizarro 818 - Stand 123</p>
+                <p class="text-xs text-muted mt-1">Atención directa y retiro de pedidos.</p>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/DX6a9f85NDSbJTZs5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center py-1 text-[11px] font-semibold uppercase tracking-wideLabel text-charcoal underline underline-offset-4 active:opacity-75 w-fit"
+              >
+                VER UBICACIÓN →
+              </a>
+            </div>
+
+            <!-- WhatsApp Card -->
+            <div class="rounded-2xl bg-bone border border-stone p-4 sm:p-5 flex flex-col justify-between space-y-3 sm:space-y-4">
+              <div>
+                <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-muted">WhatsApp Pedidos</p>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal mt-1.5">935 387 927</p>
+                <p class="text-xs text-muted mt-1">Consulta tallas, stock y envíos.</p>
+              </div>
+              <a
+                href="https://wa.me/51935387927?text=Hola%20Kanelu%2C%20quisiera%20consultar%20por%20sus%20prendas%20oversize%20y%20la%20promo%20de%20regalo%20por%20compras%20mayores%20a%20S%2F%20100."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center py-1 text-[11px] font-semibold uppercase tracking-wideLabel text-charcoal underline underline-offset-4 active:opacity-75 w-fit"
+              >
+                Escribir al WhatsApp →
+              </a>
+            </div>
+
+            <!-- Instagram Card -->
+            <div class="rounded-2xl bg-bone border border-stone p-4 sm:p-5 flex flex-col justify-between space-y-3 sm:space-y-4">
+              <div>
+                <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wideLabel text-muted">Instagram</p>
+                <p class="font-display font-bold text-sm sm:text-base text-charcoal mt-1.5">@kanelu_store</p>
+                <p class="text-xs text-muted mt-1">Nuevos drops, outfits y promociones.</p>
+              </div>
+              <a
+                href="https://www.instagram.com/kanelu_store?dmpr=MW1ieDV3YzJvcmg1bA%3D%3D&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center py-1 text-[11px] font-semibold uppercase tracking-wideLabel text-charcoal underline underline-offset-4 active:opacity-75 w-fit"
+              >
+                Ver perfil →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-bone border-t border-stone py-6 sm:py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs text-muted text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold tracking-brand uppercase text-charcoal">KANELU</span>
+        <span>•</span>
+        <span>Streetwear Oversize</span>
+      </div>
+      <div>
+        Jr. Pizarro 818 - Stand 123 · WhatsApp 935 387 927
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra Inferior Flotante Exclusiva para Celular -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-bone/95 backdrop-blur-md border-t border-stone px-3.5 py-2.5 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex-1 min-w-0">
+        <p id="mobileStickyGiftText" class="text-[11px] font-semibold text-charcoal truncate">
+          Suma +S/ 100 y lleva regalo
+        </p>
+        <div class="w-full h-1.5 rounded-full bg-sand border border-stone/60 overflow-hidden mt-1">
+          <div
+            id="mobileStickyProgressBar"
+            class="h-full bg-charcoal transition-all duration-300 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+      <button
+        id="mobileStickyBagBtn"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-charcoal text-bone px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wideLabel active:scale-95 transition-transform"
+      >
+        <span>Ver Bolsa</span>
+        <span id="mobileStickySubtotal" class="text-bone/80 font-normal">· S/ 0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Bag Drawer -->
+  <div
+    id="bagBackdrop"
+    class="drawer-backdrop fixed inset-0 z-40 bg-charcoal/50 hidden opacity-0"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="bagDrawer"
+    aria-label="Bolsa de compras Kanelu"
+    class="drawer-panel fixed top-0 right-0 z-50 h-[100dvh] w-full max-w-md bg-bone border-l border-stone translate-x-full flex flex-col justify-between"
+  >
+    <!-- Drawer Header -->
+    <div class="px-4 sm:px-6 py-4 border-b border-stone flex items-center justify-between shrink-0">
+      <div>
+        <h3 class="font-display font-bold text-sm sm:text-base uppercase tracking-wideLabel text-charcoal">
+          Tu Bolsa Kanelu
+        </h3>
+        <p class="text-[11px] sm:text-xs text-muted mt-0.5">Regalo por compras mayores a S/ 100</p>
+      </div>
+      <button
+        id="closeBagBtn"
+        type="button"
+        aria-label="Cerrar bolsa"
+        class="p-2.5 -mr-1 rounded-full text-charcoal bg-sand/70 active:bg-sand transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Gift Progress Meter Inside Bag -->
+    <div class="px-4 sm:px-6 py-3 bg-sand border-b border-stone space-y-1.5 shrink-0">
+      <div class="flex items-center justify-between text-xs gap-2">
+        <span id="drawerGiftMessage" class="font-semibold text-charcoal">
+          Agrega S/ 100.01 o más para desbloquear tu regalo
+        </span>
+        <span id="drawerGiftPercent" class="font-medium text-muted shrink-0">0%</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-bone border border-stone overflow-hidden">
+        <div
+          id="drawerProgressBar"
+          class="h-full bg-charcoal transition-all duration-300 rounded-full"
+          style="width: 0%"
+        ></div>
+      </div>
+      <div
+        id="giftUnlockedBadge"
+        class="hidden pt-0.5 text-[11px] font-semibold uppercase tracking-wideLabel text-charcoal flex items-center gap-1.5"
+      >
+        <span class="inline-block w-2 h-2 rounded-full bg-charcoal"></span>
+        <span>¡Regalo desbloqueado! (Hasta agotar stock)</span>
+      </div>
+    </div>
+
+    <!-- Bag Items List -->
+    <div id="bagItemsContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-3 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="px-4 sm:px-6 py-4 pb-safe border-t border-stone bg-bone space-y-3 shrink-0">
+      <div class="space-y-1 text-sm">
+        <div class="flex items-center justify-between text-muted text-xs">
+          <span>Regalo promo (+ S/ 100)</span>
+          <span id="giftStatusLabel" class="font-medium uppercase tracking-wideLabel">Por alcanzar</span>
+        </div>
+        <div class="flex items-center justify-between font-display font-bold text-base text-charcoal pt-1 border-t border-stone/70">
+          <span>Subtotal</span>
+          <span id="bagSubtotal">S/ 0.00</span>
+        </div>
+      </div>
+
+      <button
+        id="sendWhatsAppOrderBtn"
+        type="button"
+        disabled
+        class="w-full rounded-full bg-charcoal text-bone py-3.5 px-5 text-xs font-semibold uppercase tracking-wideLabel active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+      >
+        Enviar pedido por WhatsApp
+      </button>
+
+      <button
+        id="clearBagBtn"
+        type="button"
+        class="w-full rounded-full bg-sand text-charcoal border border-stone py-2.5 px-4 text-[11px] font-medium uppercase tracking-wideLabel active:bg-sandDark transition-colors"
+      >
+        Vaciar bolsa
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastMessage"
+    role="status"
+    aria-live="polite"
+    class="fixed top-16 md:top-auto md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 md:translate-y-2 transition-all duration-200 rounded-full bg-charcoal text-bone px-4 py-2 text-[11px] sm:text-xs font-medium tracking-wideLabel uppercase shadow-lg whitespace-nowrap"
+  >
+    Agregado a la bolsa
+  </div>
+
+  <script>
+    // =========================================================================
+    // KANELU STOREFRONT DATA & STATE
+    // =========================================================================
+    const GIFT_THRESHOLD = 100;
+    const WHATSAPP_NUMBER = '51935387927';
+    const SIZES = ['S', 'M', 'L', 'XL'];
+
+    // COLOCA AQUÍ LAS RUTAS DE TUS FOTOS EN TU CARPETA LOCAL (O TUS CADEÑAS BASE64)
+    // Ejemplo: ["img/hoodie-crema-1.jpg", "img/hoodie-crema-2.jpg", "img/hoodie-crema-3.jpg"]
+    const PHOTOS = {
+      "hoodie-crema-cuadros": [
+        "img/hoodie-crema-1.jpg",
+        "img/hoodie-crema-2.jpg",
+        "img/hoodie-crema-3.jpg"
+      ],
+      "hoodie-negro-cuadros": [
+        "img/hoodie-negro-1.jpg",
+        "img/hoodie-negro-2.jpg",
+        "img/hoodie-negro-3.jpg"
+      ],
+      "firm-crema-cuello": [
+        "img/firm-crema-1.jpg",
+        "img/firm-crema-2.jpg",
+        "img/firm-crema-3.jpg"
+      ],
+      "buzo-negro-wd": [
+        "img/buzo-negro-bl-1.jpg",
+        "img/buzo-negro-bl-2.jpg",
+        "img/buzo-negro-bl-3.jpg"
+      ],
+      "polo-crema-negro-cierre": [
+        "img/polo-negro-1.jpg",
+        "img/polo-negro-2.jpg",
+        "img/polo-negro-3.jpg"
+      ],
+      "polo-boxy-beige-cuello": [
+        "img/polo-beige-1.jpg",
+        "img/polo-beige-2.jpg",
+        
+      ],
+      "buzo-negro-wide": [
+        "img/buzo-negro-1.jpg",
+        "img/buzo-negro-2.jpg",
+         "img/buzo-negro-3.jpg"
+      ],
+      "buzo-melange-wide": [
+        "img/buzo-gris-1.jpg",
+        "img/buzo-gris-2.jpg"
+      ],
+      "buzo-marron-wide": [
+        "img/buzo-marron-1.jpg",
+        "img/buzo-marron-2.jpg",
+        "img/buzo-marron-3.jpg"
+      ],
+      "conjunto-blanco-negro": [
+        "img/conjunto-bn-1.jpg",
+        "img/conjunto-bn-2.jpg",
+         "img/conjunto-bn-3.jpg",
+          "img/conjunto-bn-4.jpg"
+      ],
+      "conjunto-gris-azul": [
+        "img/conjunto-ga-1.jpg",
+        "img/conjunto-ga-2.jpg",
+        "img/conjunto-ga-3.jpg"
+      ],
+      "conjunto-negro-layered": [
+        "img/animu-n-1.jpg",
+        "img/animu-n-2.jpg",
+         "img/animu-n-3.jpg"
+      ],
+      "conjunto-beige-layered": [
+        "img/animu-nr-1.jpg",
+        "img/animu-nr-2.jpg",
+      "img/animu-nr-3.jpg"
+      ]
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'hoodie-crema-cuadros',
+        name: 'Hoodie Oversize Crema Mangas a Cuadros',
+        category: 'hoodies-polos',
+        categoryLabel: 'Hoodie Oversize',
+        price: 95,
+        oldPrice: 115,
+        discount: '-17%',
+        description: 'Polera con capucha oversize en tono crema, bolsillo con etiqueta KANELU y mangas largas a cuadros rosa y marrón.',
+        garmentType: 'hoodie-crema'
+      },
+      {
+        id: 'hoodie-negro-cuadros',
+        name: 'Hoodie Oversize Negro Mangas a Cuadros',
+        category: 'hoodies-polos',
+        categoryLabel: 'Hoodie Oversize',
+        price: 95,
+        oldPrice: 115,
+        discount: '-17%',
+        description: 'Polera con capucha oversize en negro, bolsillo con etiqueta KANELU y mangas largas a cuadros blanco y negro.',
+        garmentType: 'hoodie-negro'
+      },  
+        {
+        id: 'firm-crema-cuello',
+        name: 'Polo Crema Cuello y Cordones Navy',
+        category: 'hoodies-polos',
+        categoryLabel: 'Polo oversize',
+        price: 65,
+        oldPrice: 78,
+        discount: '-17%',
+        description: 'Polo oversize en tono crema suave con cuello en contraste navy, cordones frontales y estampa en el pecho.',
+        garmentType: 'buzo-negro'
+      },
+      {
+        id: 'polo-crema-negro-cierre',
+        name: 'Polo Oversize Negro y Gris Medio Cierre',
+        category: 'hoodies-polos',
+        categoryLabel: 'Polo oversize',
+        price: 65,
+        oldPrice: 78,
+        discount: '-17%',
+        description: 'Polo de corte relajado en negro con cuello y paneles laterales gris melange, cierre frontal y bordado K..',
+        garmentType: 'polo-negro'
+      },
+      {
+        id: 'polo-boxy-beige-cuello',
+        name: 'Polo Oversize Crema y Negro Medio Cierre',
+        category: 'hoodies-polos',
+        categoryLabel: 'Polo oversize',
+     price: 65,
+        oldPrice: 78,
+        discount: '-17%',
+        description: 'TPolo de corte relajado en crema con cuello y paneles negros, cierre frontal y bordado K.',
+        garmentType: 'polo-beige'
+      },  
+      {
+        id: 'buzo-negro-wd',
+        name: 'Buzo Wide-Leg Negro Franjas Blancas',
+        category: 'buzos',
+        categoryLabel: 'Buzo Wide-Leg',
+        price: 75,
+        oldPrice: 88,
+        discount: '-17%',
+        description: 'Buzo wide-leg en negro con doble franja blanca y botones a presión en el costado, cordón y logo bordado..',
+        garmentType: 'buzo-negro'
+      },
+      {
+        id: 'buzo-negro-wide',
+        name: 'Buzo Wide-Leg Crema Franjas Negras',
+        category: 'buzos',
+        categoryLabel: 'Buzo Wide-Leg',
+        price: 75,
+        oldPrice: 85,
+        discount: '-23%',
+        description: 'Buzo wide-leg en crema con franjas laterales negras, tiras con broches en la basta y logo bordado.',
+        garmentType: 'buzo-negro'
+      },
+      {
+        id: 'buzo-melange-wide',
+        name: 'Buzo Wide-Leg Crema Franjas Marrones',
+        category: 'buzos',
+        categoryLabel: 'Buzo Wide-Leg',
+        price: 75,
+        oldPrice: 85,
+        discount: '-23%',
+        description: 'Buzo wide-leg en tono crema con franjas laterales marrones, tiras con broches en la basta y logo bordado.',
+        garmentType: 'buzo-gris'
+      },
+      {
+        id: 'buzo-marron-wide',
+        name: 'Buzo Wide-Leg Negro Franjas Beige',
+        category: 'buzos',
+        categoryLabel: 'Buzo Wide-Leg',
+         price: 75,
+        oldPrice: 85,
+        description: 'TBuzo wide-leg en negro con franjas laterales beige, tiras con broches en la basta y logo bordado.',
+        garmentType: 'buzo-marron'
+      },
+      {
+        id: 'conjunto-blanco-negro',
+        name: 'Conjunto Polo Cuello V + Pantalón Blanco y Negro',
+        category: 'conjuntos',
+        categoryLabel: 'Conjunto 2 Piezas',
+        price: 140,
+        oldPrice: 180,
+        discount: '-22%',
+        description: 'Conjunto oversize de 2 piezas: polo con cuello en V y pantalón wide-leg con paneles en contraste blanco y negro.',
+        garmentType: 'set-bn'
+      },
+      {
+        id: 'conjunto-gris-azul',
+        name: 'Conjunto Polo Cuello V + Pantalón Gris y Azul Marino',
+        category: 'conjuntos',
+        categoryLabel: 'Conjunto 2 Piezas',
+        price: 140,
+        oldPrice: 180,
+        discount: '-22%',
+        description: 'Conjunto oversize de 2 piezas: polo con cuello en V y pantalón wide-leg con paneles en contraste gris melange y azul marino.',
+        garmentType: 'set-ga'
+      },
+      {
+        id: 'conjunto-negro-layered',
+        name: 'Hoodie Oversize Blanco Mangas Negras',
+        category: 'hoodies-polos',
+        categoryLabel: 'Hoodie Oversize',
+       price: 89,
+        oldPrice: 120,
+        description: 'Polera con capucha negra, cuerpo blanco con estampa frontal y mangas largas negras en capas.',
+        garmentType: 'set-negro'
+      },
+      {
+        id: 'conjunto-beige-layered',
+        name: 'Hoodie Oversize Negro Mangas Grises',
+        category: 'hoodies-polos',
+        categoryLabel: 'Hoodie Oversize',
+        price: 89,
+        oldPrice: 120,
+        description: 'Polera con capucha gris, cuerpo negro con estampa frontal y mangas largas gris melange en capas.',
+        garmentType: 'set-beige'
+      }
+    ];
+
+    PRODUCTS.forEach((p) => {
+      p.photos = Array.isArray(PHOTOS[p.id]) ? PHOTOS[p.id] : [];
+    });
+
+    const selectedSizes = {};
+    PRODUCTS.forEach((p) => {
+      selectedSizes[p.id] = 'M';
+    });
+
+    const activePhotoIndex = {};
+    PRODUCTS.forEach((p) => {
+      activePhotoIndex[p.id] = 0;
+    });
+
+    let bag = [];
+    let currentCategory = 'all';
+
+    // Ilustración minimalista de respaldo si aún no cargas la foto local
+    function getGarmentIllustration(type) {
+      const stroke = '#161616';
+      const fill = type.includes('negro') || type.includes('bn') ? '#232323' : '#EFECE6';
+      return `
+        <svg viewBox="0 0 220 260" class="w-28 h-36 sm:w-40 sm:h-48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M76 54L34 78L48 112L72 102L70 190H150L148 102L172 112L186 78L144 54H76Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    function formatPEN(amount) {
+      return `S/ ${amount.toFixed(2)}`;
+    }
+
+    function formatShortPEN(amount) {
+      return Number.isInteger(amount) ? `S/ ${amount}` : `S/ ${amount.toFixed(2)}`;
+    }
+
+    // =========================================================================
+    // RENDER PRODUCT CATALOG (LIMPIO, SIN TEXTO TAPANDO FOTOS EN MÓVIL)
+    // =========================================================================
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered =
+        currentCategory === 'all'
+          ? PRODUCTS
+          : PRODUCTS.filter((p) => p.category === currentCategory);
+
+      grid.innerHTML = filtered
+        .map((product) => {
+          const chosenSize = selectedSizes[product.id] || 'M';
+          const photos = product.photos || [];
+          const photoIdx = activePhotoIndex[product.id] || 0;
+          const activeSrc = photos[photoIdx] || '';
+
+          return `
+            <article class="group rounded-2xl bg-bone border border-stone overflow-hidden flex flex-col justify-between transition-all hover:border-charcoal/50">
+              <div>
+                <!-- Contenedor vertical 3:4 sin etiquetas encima para que se vea toda la prenda -->
+                <div class="relative aspect-[3/4] bg-sand border-b border-stone overflow-hidden">
+                  <div class="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    ${
+                      activeSrc
+                        ? `<img
+                            src="${activeSrc}"
+                            alt="${product.name}"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            class="w-full h-full object-cover object-top"
+                          />
+                          <div style="display:none" class="w-full h-full items-center justify-center">${getGarmentIllustration(product.garmentType)}</div>`
+                        : getGarmentIllustration(product.garmentType)
+                    }
+                  </div>
+
+                  ${
+                    photos.length > 1
+                      ? `
+                        <!-- Flechas visibles solo en pantallas medianas/grandes; en celular se desliza con el dedo -->
+                        <button
+                          type="button"
+                          data-photo-nav="prev"
+                          data-product-id="${product.id}"
+                          aria-label="Foto anterior"
+                          class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-bone/90 border border-stone text-charcoal items-center justify-center text-sm font-bold hover:bg-charcoal hover:text-bone transition-colors"
+                        >‹</button>
+                        <button
+                          type="button"
+                          data-photo-nav="next"
+                          data-product-id="${product.id}"
+                          aria-label="Foto siguiente"
+                          class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-bone/90 border border-stone text-charcoal items-center justify-center text-sm font-bold hover:bg-charcoal hover:text-bone transition-colors"
+                        >›</button>
+
+                        <!-- Puntos indicadores compactos al borde inferior -->
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2 py-1 rounded-full bg-bone/85 backdrop-blur-xs border border-stone/70">
+                          ${photos
+                            .map(
+                              (_, idx) => `
+                                <button
+                                  type="button"
+                                  data-photo-dot="${idx}"
+                                  data-product-id="${product.id}"
+                                  aria-label="Ver foto ${idx + 1}"
+                                  class="h-1.5 rounded-full transition-all ${
+                                    idx === photoIdx ? 'bg-charcoal w-3' : 'bg-stone w-1.5'
+                                  }"
+                                ></button>
+                              `
+                            )
+                            .join('')}
+                        </div>
+                      `
+                      : ''
+                  }
+                </div>
+
+                <!-- Product Info -->
+                <div class="p-3 sm:p-5 space-y-1.5 sm:space-y-2.5">
+                  <p class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wideLabel text-muted">
+                    ${product.categoryLabel}
+                  </p>
+
+                  <h3 class="font-display font-bold text-xs sm:text-base text-charcoal leading-snug line-clamp-2 min-h-[2.2rem] sm:min-h-0">
+                    ${product.name}
+                  </h3>
+
+                  <!-- Descripción larga visible solo en PC para mantener el móvil limpio -->
+                  <p class="hidden sm:block text-xs text-muted leading-relaxed">
+                    ${product.description}
+                  </p>
+
+                  <!-- Precio y descuento -->
+                <div class="pt-0.5">
+                    ${product.oldPrice && product.oldPrice > product.price ? `
+  <div class="flex flex-col mt-1.5">
+    <div class="flex items-center gap-2">
+      <span class="text-xl font-normal text-charcoal leading-none">S/ ${product.price}</span>
+      <span class="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-md leading-none">
+        -${Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)}%
+      </span>
+    </div>
+    <span class="text-xs line-through text-charcoal/50 mt-1">S/ ${product.oldPrice}</span>
+  </div>
+` : `
+  <span class="text-xl font-normal text-charcoal mt-1.5 block">S/ ${product.price}</span>
+`}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selector de Talla + Botón Agregar -->
+              <div class="px-3 pb-3 pt-2 sm:px-5 sm:pb-5 sm:pt-3 border-t border-stone/70 space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] sm:text-[11px] font-medium uppercase tracking-wideLabel text-muted">Talla</span>
+                    <span class="hidden sm:inline text-[11px] text-muted">Seleccionada: ${chosenSize}</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1 sm:gap-1.5" role="group" aria-label="Seleccionar talla para ${product.name}">
+                    ${SIZES.map((size) => {
+                      const isSelected = chosenSize === size;
+                      return `
+                        <button
+                          type="button"
+                          data-size-btn="${product.id}"
+                          data-size="${size}"
+                          class="py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors ${
+                            isSelected
+                              ? 'bg-charcoal text-bone border-charcoal'
+                              : 'bg-sand text-charcoal border-stone active:bg-sandDark'
+                          }"
+                        >
+                          ${size}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-add-to-bag="${product.id}"
+                  class="w-full rounded-full bg-charcoal text-bone py-2.5 sm:py-3 px-3 text-[11px] sm:text-xs font-semibold uppercase tracking-wideLabel active:scale-[0.97] transition-all"
+                >
+                  <span class="sm:hidden">+ Agregar</span>
+                  <span class="hidden sm:inline">Agregar a la bolsa · ${formatPEN(product.price)}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // SHOPPING BAG & GIFT PROMOTION LOGIC (> S/ 100)
+    // =========================================================================
+    function getBagSubtotal() {
+      return bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getTotalItems() {
+      return bag.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function isGiftUnlocked(subtotal) {
+      return subtotal > GIFT_THRESHOLD;
+    }
+
+    function updateGiftMeters(subtotal) {
+      const unlocked = isGiftUnlocked(subtotal);
+      const targetForUnlock = 100.01;
+      const pct = Math.min(100, Math.round((subtotal / targetForUnlock) * 100));
+      const remaining = Math.max(0, targetForUnlock - subtotal);
+
+      const bannerStatus = document.getElementById('bannerGiftStatus');
+      const bannerSubtotal = document.getElementById('bannerSubtotalText');
+      const bannerBar = document.getElementById('bannerProgressBar');
+
+      const drawerMsg = document.getElementById('drawerGiftMessage');
+      const drawerPct = document.getElementById('drawerGiftPercent');
+      const drawerBar = document.getElementById('drawerProgressBar');
+      const unlockedBadge = document.getElementById('giftUnlockedBadge');
+      const statusLabel = document.getElementById('giftStatusLabel');
+
+      const mobileStickyText = document.getElementById('mobileStickyGiftText');
+      const mobileStickyBar = document.getElementById('mobileStickyProgressBar');
+      const mobileStickySubtotal = document.getElementById('mobileStickySubtotal');
+
+      bannerSubtotal.textContent = `Bolsa: ${formatPEN(subtotal)}`;
+      bannerBar.style.width = `${pct}%`;
+      drawerBar.style.width = `${pct}%`;
+      drawerPct.textContent = `${pct}%`;
+      mobileStickyBar.style.width = `${pct}%`;
+      mobileStickySubtotal.textContent = `· S/ ${subtotal.toFixed(0)}`;
+
+      if (unlocked) {
+        bannerStatus.textContent = '¡Ya tienes tu regalo desbloqueado!';
+        drawerMsg.textContent = '¡Felicidades! Tu compra supera los S/ 100';
+        mobileStickyText.textContent = '¡Regalo desbloqueado! (+S/ 100)';
+        unlockedBadge.classList.remove('hidden');
+        statusLabel.textContent = 'INCLUIDO (GRATIS)';
+        statusLabel.classList.add('text-charcoal', 'font-semibold');
+      } else if (subtotal === 0) {
+        bannerStatus.textContent = 'Agrega prendas para sumar S/ 100+';
+        drawerMsg.textContent = 'Agrega más de S/ 100 para llevarte un regalo';
+        mobileStickyText.textContent = 'Suma +S/ 100 y lleva regalo';
+        unlockedBadge.classList.add('hidden');
+        statusLabel.textContent = 'Por alcanzar';
+        statusLabel.classList.remove('text-charcoal', 'font-semibold');
+      } else {
+        bannerStatus.textContent = `Te faltan ${formatPEN(remaining)} para tu regalo`;
+        drawerMsg.textContent = `Agrega ${formatPEN(remaining)} más para tu regalo`;
+        mobileStickyText.textContent = `Faltan ${formatPEN(remaining)} para regalo`;
+        unlockedBadge.classList.add('hidden');
+        statusLabel.textContent = `Faltan ${formatPEN(remaining)}`;
+        statusLabel.classList.remove('text-charcoal', 'font-semibold');
+      }
+    }
+
+    function renderBag() {
+      const container = document.getElementById('bagItemsContainer');
+      const subtotalEl = document.getElementById('bagSubtotal');
+      const badgeEl = document.getElementById('bagCountBadge');
+      const waBtn = document.getElementById('sendWhatsAppOrderBtn');
+
+      const subtotal = getBagSubtotal();
+      const totalItems = getTotalItems();
+
+      badgeEl.textContent = totalItems;
+      subtotalEl.textContent = formatPEN(subtotal);
+      updateGiftMeters(subtotal);
+
+      if (bag.length === 0) {
+        waBtn.disabled = true;
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4 space-y-3">
+            <div class="w-12 h-12 rounded-full bg-sand border border-stone flex items-center justify-center text-charcoal">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-sm uppercase tracking-wideLabel text-charcoal">
+              Tu bolsa está vacía
+            </p>
+            <p class="text-xs text-muted max-w-xs">
+              Explora el catálogo oversize y arma tu pedido. Por compras mayores a S/ 100 te llevas un regalo.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      waBtn.disabled = false;
+      container.innerHTML = bag
+        .map((item, idx) => {
+          return `
+            <div class="rounded-xl bg-sand border border-stone p-3.5 flex items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <h4 class="font-display font-bold text-xs text-charcoal leading-snug line-clamp-2">
+                  ${item.name}
+                </h4>
+                <div class="flex items-center gap-2 text-[11px] text-muted">
+                  <span class="px-2 py-0.5 rounded bg-bone border border-stone font-semibold text-charcoal">
+                    Talla ${item.size}
+                  </span>
+                  <span>${formatPEN(item.price)} c/u</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-display font-bold text-xs text-charcoal">
+                  ${formatPEN(item.price * item.qty)}
+                </span>
+                <div class="inline-flex items-center rounded-full bg-bone border border-stone overflow-hidden">
+                  <button
+                    type="button"
+                    data-bag-dec="${idx}"
+                    aria-label="Disminuir cantidad"
+                    class="w-8 h-8 flex items-center justify-center text-sm font-semibold active:bg-sand transition-colors"
+                  >
+                    −
+                  </button>
+                  <span class="px-2.5 text-xs font-semibold">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-bag-inc="${idx}"
+                    aria-label="Aumentar cantidad"
+                    class="w-8 h-8 flex items-center justify-center text-sm font-semibold active:bg-sand transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function addToBag(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const size = selectedSizes[productId] || 'M';
+      const existingIndex = bag.findIndex((i) => i.id === productId && i.size === size);
+
+      if (existingIndex >= 0) {
+        bag[existingIndex].qty += 1;
+      } else {
+        bag.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          size,
+          qty: 1
+        });
+      }
+
+      renderBag();
+      showToast(`Agregado: Talla ${size}`);
+    }
+
+    function sendWhatsAppOrder() {
+      if (bag.length === 0) return;
+
+      const subtotal = getBagSubtotal();
+      const unlocked = isGiftUnlocked(subtotal);
+
+      const lines = bag.map(
+        (item, i) =>
+          `${i + 1}. ${item.name} — Talla ${item.size} x${item.qty} (${formatPEN(item.price * item.qty)})`
+      );
+
+      const giftText = unlocked
+        ? '🎁 Promo aplicada: Incluye REGALO por compra mayor a S/ 100 (hasta agotar stock).'
+        : 'ℹ️ Compra menor o igual a S/ 100 (sin regalo promo).';
+
+      const message = [
+        'Hola KANELU (@kanelu_store), quiero realizar el siguiente pedido:',
+        '',
+        ...lines,
+        '',
+        `Subtotal: ${formatPEN(subtotal)}`,
+        giftText,
+        '',
+        '¿Me confirman disponibilidad y método de entrega/recojo en Jr. Pizarro 818 - Stand 123?'
+      ].join('\n');
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // DRAWER, MOBILE MENU & TOAST HELPERS
+    // =========================================================================
+    const bagDrawer = document.getElementById('bagDrawer');
+    const bagBackdrop = document.getElementById('bagBackdrop');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function openBag() {
+      bagBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bagBackdrop.classList.remove('opacity-0');
+        bagDrawer.classList.remove('translate-x-full');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBag() {
+      bagBackdrop.classList.add('opacity-0');
+      bagDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        bagBackdrop.classList.add('hidden');
+      }, 250);
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('toastMessage');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', '-translate-y-2', 'md:translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2', 'md:translate-y-2');
+      }, 1800);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & TOUCH SWIPE FOR PHOTOS
+    // =========================================================================
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('openBagBtn').addEventListener('click', openBag);
+    document.getElementById('mobileStickyBagBtn').addEventListener('click', openBag);
+    document.getElementById('closeBagBtn').addEventListener('click', closeBag);
+    bagBackdrop.addEventListener('click', closeBag);
+
+    document.getElementById('sendWhatsAppOrderBtn').addEventListener('click', sendWhatsAppOrder);
+
+    document.getElementById('clearBagBtn').addEventListener('click', () => {
+      bag = [];
+      renderBag();
+      showToast('Bolsa vaciada');
+    });
+
+    // Filtros por categoría
+    document.getElementById('categoryTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-category]');
+      if (!btn) return;
+
+      currentCategory = btn.getAttribute('data-category');
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        const isActive = tab === btn;
+        tab.classList.toggle('bg-charcoal', isActive);
+        tab.classList.toggle('text-bone', isActive);
+        tab.classList.toggle('border-charcoal', isActive);
+        tab.classList.toggle('bg-sand', !isActive);
+        tab.classList.toggle('text-charcoal', !isActive);
+        tab.classList.toggle('border-stone', !isActive);
+      });
+
+      renderProducts();
+    });
+
+    // Clics en tarjetas de producto
+    const productsGridEl = document.getElementById('productsGrid');
+
+    productsGridEl.addEventListener('click', (e) => {
+      const photoNavBtn = e.target.closest('[data-photo-nav]');
+      if (photoNavBtn) {
+        const prodId = photoNavBtn.getAttribute('data-product-id');
+        const dir = photoNavBtn.getAttribute('data-photo-nav');
+        const product = PRODUCTS.find((p) => p.id === prodId);
+        if (product && product.photos && product.photos.length > 1) {
+          const total = product.photos.length;
+          const current = activePhotoIndex[prodId] || 0;
+          activePhotoIndex[prodId] = dir === 'next' ? (current + 1) % total : (current - 1 + total) % total;
+          renderProducts();
+        }
+        return;
+      }
+
+      const photoDotBtn = e.target.closest('[data-photo-dot]');
+      if (photoDotBtn) {
+        const prodId = photoDotBtn.getAttribute('data-product-id');
+        const idx = Number(photoDotBtn.getAttribute('data-photo-dot'));
+        activePhotoIndex[prodId] = idx;
+        renderProducts();
+        return;
+      }
+
+      const sizeBtn = e.target.closest('[data-size-btn]');
+      if (sizeBtn) {
+        const prodId = sizeBtn.getAttribute('data-size-btn');
+        const size = sizeBtn.getAttribute('data-size');
+        selectedSizes[prodId] = size;
+        renderProducts();
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add-to-bag]');
+      if (addBtn) {
+        const prodId = addBtn.getAttribute('data-add-to-bag');
+        addToBag(prodId);
+      }
+    });
+
+    // Deslizar con el dedo (Swipe horizontal) sobre cada prenda en celular
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swipedProductId = null;
+
+    productsGridEl.addEventListener('touchstart', (e) => {
+      const card = e.target.closest('article');
+      const btn = card?.querySelector('[data-add-to-bag]');
+      if (!btn) return;
+      swipedProductId = btn.getAttribute('data-add-to-bag');
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    productsGridEl.addEventListener('touchend', (e) => {
+      if (!swipedProductId) return;
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+
+      // Solo cambia foto si el movimiento fue claramente horizontal y no un scroll vertical
+      if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
+        const product = PRODUCTS.find((p) => p.id === swipedProductId);
+        const photos = product?.photos || [];
+        if (photos.length > 1) {
+          const current = activePhotoIndex[swipedProductId] || 0;
+          activePhotoIndex[swipedProductId] = diffX > 0
+            ? (current + 1) % photos.length
+            : (current - 1 + photos.length) % photos.length;
+          renderProducts();
+        }
+      }
+      swipedProductId = null;
+    }, { passive: true });
+
+    // Controles dentro de la bolsa
+    document.getElementById('bagItemsContainer').addEventListener('click', (e) => {
+      const incBtn = e.target.closest('[data-bag-inc]');
+      if (incBtn) {
+        const idx = Number(incBtn.getAttribute('data-bag-inc'));
+        if (bag[idx]) {
+          bag[idx].qty += 1;
+          renderBag();
+        }
+        return;
+      }
+
+      const decBtn = e.target.closest('[data-bag-dec]');
+      if (decBtn) {
+        const idx = Number(decBtn.getAttribute('data-bag-dec'));
+        if (bag[idx]) {
+          bag[idx].qty -= 1;
+          if (bag[idx].qty <= 0) {
+            bag.splice(idx, 1);
+          }
+          renderBag();
+        }
+      }
+    });
+// =========================================================================
+    // SECCIÓN LOOKBOOK / MODELOS (img/modelo-1.jpg, modelo-2.jpg, ...)
+    // =========================================================================
+    const LOOKBOOK_MODELS = [
+      {
+        img: "img/modelo-1.jpg",
+        title: "Conjunto Polo Cuello V + Pantalón Blanco y Negro",
+        outfit: "Buzo Wide-Leg"
+      },
+      {
+        img: "img/modelo-2.jpg",
+        title: "Drop Oversize 02",
+        outfit: "Conjunto Blanco & Negro"
+      },
+      {
+        img: "img/modelo-3.jpg",
+        title: "Hoodie Oversize Negro Mangas Grises",
+        outfit: "Hoodie Oversize"
+      },
+      {
+        img: "img/modelo-4.jpg",
+        title: "Drop Oversize 04",
+        outfit: "Hoodie Negro Mangas a Cuadros"
+      },
+      {
+        img: "img/modelo-5.jpg",
+        title: "Drop Oversize 05",
+        outfit: "Conjunto Gris & Azul Marino"
+      },
+      {
+        img: "img/modelo-6.jpg",
+        title: "Drop Oversize 06",
+        outfit: "Streetwear Fit Kanelu"
+      }
+    ];
+
+    function renderLookbook() {
+      const grid = document.getElementById("lookbookGrid");
+      if (!grid) return;
+
+      grid.innerHTML = LOOKBOOK_MODELS.map((item, index) => `
+        <div class="group relative aspect-[3/4] rounded-2xl bg-sand border border-stone overflow-hidden">
+          <img
+            src="${item.img}"
+            alt="${item.outfit} - Modelo KANELU ${index + 1}"
+            loading="lazy"
+            decoding="async"
+            onerror="this.parentElement.style.display='none';"
+            class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-3 sm:p-5 pt-10 flex flex-col justify-end">
+            <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wideLabel text-bone/80">
+              ${item.title}
+            </span>
+            <p class="font-display font-bold text-xs sm:text-sm text-bone leading-snug mt-0.5">
+              ${item.outfit}
+            </p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderLookbook();
+    // Render inicial
+    renderProducts();
+    renderBag();
+  </script>
+</body><!-- Notificación flotante de compras recientes con foto real -->
+<div id="sales-toast" class="fixed bottom-4 left-4 z-50 max-w-xs bg-bone border border-charcoal/20 shadow-xl rounded-xl p-2.5 flex items-center gap-3 transition-all duration-500 translate-y-24 opacity-0 pointer-events-none">
+  <img id="toast-img" src="" alt="Prenda comprada" class="w-12 h-14 rounded-lg object-cover bg-sand border border-stone shrink-0 hidden" />
+  <div id="toast-fallback" class="w-12 h-14 rounded-lg bg-charcoal text-bone flex items-center justify-center font-bold text-sm shrink-0">
+    🛍️
+  </div>
+  <div class="text-xs leading-snug text-charcoal">
+    <p id="toast-buyer" class="font-bold">Camila R. de Trujillo</p>
+    <p id="toast-product" class="text-charcoal/80 line-clamp-1">Compró Conjunto Polo Cuello V</p>
+    <p id="toast-time" class="text-[10px] text-emerald-700 font-semibold mt-0.5">● Hace 2 minutos</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Usa el mismo "id" que tienes en PRODUCTS para que cargue su foto automáticamente
+    const comprasRecientes = [
+      { cliente: "Mateo V. de Trujillo", productId: "conjunto-blanco-negro", tiempo: "Hace 2 minutos" },
+      { cliente: "Camila R. de Lima", productId: "hoodie-crema-cuadros", tiempo: "Hace 4 minutos" },
+      { cliente: "Sebastián G. de Chiclayo", productId: "conjunto-gris-azul", tiempo: "Hace 6 minutos" },
+      { cliente: "Valeria M. de Piura", productId: "hoodie-negro-cuadros", tiempo: "Hace 9 minutos" },
+      { cliente: "Diego P. de Trujillo", productId: "polo-crema-negro-cierre", tiempo: "Hace 12 minutos" }
+    ];
+
+    let idx = 0;
+    const toast = document.getElementById('sales-toast');
+    const imgEl = document.getElementById('toast-img');
+    const fallbackEl = document.getElementById('toast-fallback');
+    const buyerEl = document.getElementById('toast-buyer');
+    const productEl = document.getElementById('toast-product');
+    const timeEl = document.getElementById('toast-time');
+
+    function mostrarCompra() {
+      const item = comprasRecientes[idx];
+      // Busca el nombre y la primera foto del producto en tu código
+      const prod = (typeof PRODUCTS !== 'undefined') ? PRODUCTS.find(p => p.id === item.productId) : null;
+      const foto = (typeof PHOTOS !== 'undefined' && PHOTOS[item.productId] && PHOTOS[item.productId].length > 0)
+        ? PHOTOS[item.productId][0]
+        : null;
+
+      buyerEl.textContent = item.cliente;
+      productEl.textContent = "Compró " + (prod ? prod.name : item.productId);
+      timeEl.textContent = "● " + item.tiempo;
+
+      if (foto) {
+        imgEl.src = foto;
+        imgEl.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      }
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4500);
+
+      idx = (idx + 1) % comprasRecientes.length;
+    }
+
+    setTimeout(() => {
+      mostrarCompra();
+      setInterval(mostrarCompra, 14000);
+    }, 4000);
+  })();
+</script>
+</html>
